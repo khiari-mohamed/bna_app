@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Récap Generator</title>
+    <style>
+      :root{--bg:#f7f7f8;--card:#ffffff;--accent:#0b63d6;--muted:#6b7280}
+      html,body{height:100%}
+      body{font-family:Segoe UI,Arial,Helvetica,sans-serif;background:var(--bg);padding:32px;margin:0;color:#111}
+      .card{max-width:900px;margin:24px auto;background:var(--card);padding:24px;border-radius:10px;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+      h1{margin:0 0 6px 0;font-size:20px}
+      .lead{color:var(--muted);margin:0 0 16px 0}
+      .drop-area{border:2px dashed #e6eefc;border-radius:8px;padding:26px;text-align:center;background:linear-gradient(180deg, rgba(11,99,214,0.03), transparent);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+      .drop-area.dragover{background:linear-gradient(180deg, rgba(11,99,214,0.08), transparent);border-color:var(--accent)}
+      .drop-icon{font-size:34px;margin-bottom:6px}
+      .drop-text{color:var(--muted);margin-bottom:8px}
+      .btn-file{background:var(--accent);color:#fff;padding:8px 12px;border-radius:6px;display:inline-block;cursor:pointer}
+      .btn-file input{display:none}
+      .controls{display:flex;align-items:center;gap:12px;margin-top:14px}
+      .btn{background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px;border:0;cursor:pointer}
+      .status{color:var(--muted);font-size:14px}
+      .result{margin-top:18px}
+      .unmapped{margin-top:8px;padding:10px;background:#fff6f6;border:1px solid #ffd8d8;border-radius:6px;color:#7a1b1b;display:block}
+      .preview-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+      .preview-table th{background:#d9d9d9;font-weight:bold;padding:8px;border:1px solid #ccc;text-align:center}
+      .preview-table td{padding:6px 8px;border:1px solid #ccc;text-align:center}
+      .preview-table td:first-child,.preview-table td:last-child{text-align:left}
+      .preview-table tr:last-child{background:#f2f2f2;font-weight:bold}
+      #download-link a{color:var(--accent);text-decoration:none}
+      .spinner{display:inline-block;width:18px;height:18px;border-radius:50%;border:3px solid rgba(0,0,0,0.08);border-top-color:var(--accent);animation:spin 1s linear infinite;vertical-align:middle;margin-right:8px}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      @media (max-width:600px){.card{margin:12px;padding:16px}}
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Récap Generator</h1>
+      <p class="lead">Upload an Excel file that contains a <strong>2024</strong> sheet. If the file includes a <strong>Récap</strong> sheet, it will be used as the mapping.</p>
+
+      <div id="drop-area" class="drop-area" tabindex="0">
+        <div class="drop-icon">📄</div>
+        <div class="drop-text">Drag &amp; drop your Excel file here, or</div>
+        <label class="btn-file">Choose file
+          <input id="file" type="file" accept=".xlsx,.xls" />
+        </label>
+      </div>
+
+      <div class="controls">
+        <button id="go" class="btn">Generate Récap</button>
+        <div id="status" class="status"></div>
+      </div>
+
+      <div id="result" class="result">
+        <h3 style="margin:12px 0 6px">Result</h3>
+        <div id="unmapped" class="unmapped" aria-live="polite"></div>
+        <div id="download-link" style="margin-top:8px"></div>
+        <div id="preview" style="margin-top:16px;overflow-x:auto"></div>
+      </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
